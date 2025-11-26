@@ -1,0 +1,39 @@
+{
+  "name": "cordova-plugin-bluebird-reader",
+  "version": "1.2.0",
+  "description": "Cordova plugin for communication with Bluebird rfid/barcode readers.",
+  "cordova": {
+    "id": "cordova-plugin-bluebird-reader",
+    "platforms": [
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PreciousBiscuit/cordova-plugin-bluebird-reader.git"
+  },
+  "keywords": [
+    "rfid",
+    "barcode",
+    "reader",
+    "bluebird",
+    "ecosystem:cordova"
+  ],
+  "engines": {
+    "cordovaDependencies": {
+      "1.2.0": {
+        "cordova": ">=9.0.0",
+        "cordova-android": ">=9.0.0"
+      },
+      "1.1.0": {
+        "cordova": ">=6.4.0"
+      }
+    }
+  },
+  "author": "Precious Biscuit",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/PreciousBiscuit/cordova-plugin-bluebird-reader/issues"
+  },
+  "homepage": "https://github.com/PreciousBiscuit/cordova-plugin-bluebird-reader#readme"
+}

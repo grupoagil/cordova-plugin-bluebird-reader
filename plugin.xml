@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<plugin
+  xmlns="http://apache.org/cordova/ns/plugins/1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  id="cordova-plugin-bluebird-reader"
+  version="1.2.0"
+>
+  <name>Bluebird RFID/Barcode Reader Cordova Plugin</name>
+  <description>Cordova plugin for communication with Bluebird rfid/barcode readers.</description>
+  <author>Precious Biscuit</author>
+  <license>MIT</license>
+  <keywords>rfid, barcode, reader, bluebird</keywords>
+  <repo>https://github.com/PreciousBiscuit/cordova-plugin-bluebird-reader.git</repo>
+  <issue>https://github.com/PreciousBiscuit/cordova-plugin-bluebird-reader/issues</issue>
+
+  <engines>
+    <engine name="cordova" version=">=9.0.0" />
+    <engine name="cordova-android" version=">=9.0.0" />
+  </engines>
+
+  <js-module src="www/bluebirdReader.js" name="BluebirdReader">
+    <clobbers target="bluebirdReader" />
+  </js-module>
+
+  <platform name="android">
+    <config-file target="config.xml" parent="/*">
+      <feature name="BluebirdReader">
+        <param name="android-package" value="land.cookie.cordova.plugin.bluebirdreader.BluebirdReader" />
+      </feature>
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.BLUETOOTH" />
+      <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+      <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+      <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    </config-file>
+
+    <lib-file src="src/android/libs/bluebird-sled.jar" />
+
+    <source-file
+      src="src/android/BluebirdReader.java"
+      target-dir="app/src/main/java/land/cookie/cordova/plugin/bluebirdreader"
+    />
+    <source-file
+      src="src/android/BluebirdCommands.java"
+      target-dir="app/src/main/java/land/cookie/cordova/plugin/bluebirdreader"
+    />
+    <source-file
+      src="src/android/BluebirdMessageHandler.java"
+      target-dir="app/src/main/java/land/cookie/cordova/plugin/bluebirdreader"
+    />
+    <source-file
+      src="src/android/BarcodeTypes.java"
+      target-dir="app/src/main/java/land/cookie/cordova/plugin/bluebirdreader"
+    />
+  </platform>
+
+<!--  <platform name="ios">-->
+<!--    <config-file target="config.xml" parent="/widget">-->
+<!--      <feature name="BluebirdReader">-->
+<!--        <param name="ios-package" value="BluebirdReader" />-->
+<!--      </feature>-->
+<!--    </config-file>-->
+
+<!--    <source-file src="src/ios/libs/libBluebirdRfid.a" framework="true" />-->
+<!--    <header-file src="src/ios/libs/include/BTReader.h" />-->
+<!--    <header-file src="src/ios/libs/include/Constants.h" />-->
+<!--    <header-file src="src/ios/libs/include/Criteria.h" />-->
+<!--    <header-file src="src/ios/libs/include/SelectionCriteriasBT.h" />-->
+
+<!--    <header-file src="src/ios/BluebirdReader.h" />-->
+<!--    <source-file src="src/ios/BluebirdReader.m" />-->
+
+<!--  </platform>-->
+</plugin>
